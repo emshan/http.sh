@@ -1,0 +1,30 @@
+#!/usr/bin/env http.sh
+
+BASE_URL="https://httpbin.org"
+
+---
+
+@curl
+GET ${BASE_URL}/get
+Accept: application/json
+@end
+
+echo "Status: $HTTP_STATUS"
+echo "Content-Type: $HEADER_CONTENT_TYPE"
+echo "Body length: ${#HTTP_BODY}"
+
+if [ "$HTTP_STATUS" = "200" ]; then
+    echo "Success!"
+fi
+
+---
+
+@curl
+POST ${BASE_URL}/post
+Content-Type: application/json
+
+{"name": "test", "value": 123}
+@end
+
+echo "POST Status: $HTTP_STATUS"
+echo "$HTTP_BODY" | jq -r '.json.name'

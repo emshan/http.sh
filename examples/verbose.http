@@ -1,0 +1,7 @@
+#!/usr/bin/env http.sh
+
+@curl -v
+GET https://httpbin.org/get
+@end
+
+echo "Status: $HTTP_STATUS"
